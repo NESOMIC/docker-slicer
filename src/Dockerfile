@@ -31,6 +31,14 @@ COPY ./easydav /opt/easydav
 # Scenes, DICOM database and file dialogs start in Documents, the only directory that persists
 COPY ./Slicer.ini $HOME/.config/slicer.org/Slicer.ini
 
+# NESOMIC loader: receives "load this DICOM study" from the session hub (port 2016, see
+# nesomic/nesomic_loader.py). A .slicerrc.py in Slicer's home folder runs first, before ~/.slicerrc.py
+# (which it then runs too).
+COPY ./nesomic/nesomic_loader.py /opt/nesomic/nesomic_loader.py
+COPY ./nesomic/slicerrc.py /slicer/.slicerrc.py
+ENV NESOMIC_LOADER_PORT=2016
+EXPOSE 2016
+
 # Custom startup script
 COPY ./custom_startup.sh $STARTUPDIR/custom_startup.sh
 RUN chmod 755 $STARTUPDIR/custom_startup.sh
