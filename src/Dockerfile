@@ -22,20 +22,11 @@ COPY ./install_slicer.sh $INST_SCRIPTS/slicer/
 RUN bash $INST_SCRIPTS/slicer/install_slicer.sh && rm -rf $INST_SCRIPTS/slicer/
 COPY --chmod=755 ./slicer-launcher.sh /usr/bin/slicer
 
-# Install WebDAV
-# python-kid (template engine of easydav) is not packaged after Ubuntu 20.04; it is pure Python 2, so its files
-# are taken from the 20.04 package (dpkg-deb -x, no dpkg registration: its python-pkg-resources dependency is not
-# needed by easydav).
+# The session file server (port 8085, the hub's "File manager") is nesodav, installed in the base image
+# (/opt/nesodav) and started by custom_startup.sh. EasyDAV (Python 2) was dropped with Ubuntu 24.04 (image 3.0).
 RUN apt-get -y update \
-    && apt-get -y install python2 curl \
-    && curl -fsSL -o /tmp/kid.deb http://archive.ubuntu.com/ubuntu/pool/universe/k/kid/python-kid_0.9.6-3build1_all.deb \
-    && echo "449804adfbb8c9de3f877e138702310c1e43d91e9611bf397e32563318242aea  /tmp/kid.deb" | sha256sum -c - \
-    && dpkg-deb -x /tmp/kid.deb /tmp/kid \
-    && cp -r /tmp/kid/usr/lib/python2.7/dist-packages/kid /usr/lib/python2.7/dist-packages/ \
-    && rm -rf /tmp/kid /tmp/kid.deb \
-    && python2 -c "import kid, kid.parser" \
+    && apt-get -y install curl \
     && apt-get clean
-COPY ./easydav /opt/easydav
 
 # Scenes, DICOM database and file dialogs start in Documents, the only directory that persists
 COPY ./Slicer.ini $HOME/.config/slicer.org/Slicer.ini

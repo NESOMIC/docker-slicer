@@ -14,7 +14,6 @@ startup() {
     set +x
     while true; do
         if ! pgrep -x $PGREP >/dev/null; then
-            /usr/bin/filter_ready
             /usr/bin/desktop_ready
             set +e
             bash ${MAXIMIZE_SCRIPT} &
@@ -37,8 +36,7 @@ rm -rf /home/kasm-user/Templates
 
 touch /home/kasm-user/STORE_FILES_INSIDE_DOCUMENTS_DIR
 
-cd /opt/easydav
-python2 /opt/easydav/webdav.py &
+/opt/nesodav/venv/bin/python /opt/nesodav/nesodav.py > /tmp/nesodav.log 2>&1 &
 cd ~
 
 startup
