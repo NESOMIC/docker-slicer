@@ -88,21 +88,4 @@ License for files `.devcontainer/library-scripts/common-debian.sh` and `.devcont
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
 
-
-License for EasyDAV (`src/easydav`)
-
-    License
-    -------
-
-    Copyright 2010-2012 Petteri Aimonen <jpa at wd.mail.kapsi.fi>
-
-    Redistribution and use in source and binary forms, with or without modification, are
-    permitted provided that the following conditions are met:
-
-       1. Redistributions of source code must retain the above copyright notice, this list of
-          conditions and the following disclaimer.
-
-       2. Redistributions in binary form must reproduce the above copyright notice, this list
-          of conditions and the following disclaimer in the documentation and/or other materials
-          provided with the distribution.
-
+Since image 3.0 the session file server is nesodav (WsgiDAV, MIT), from docker-vnc-base; EasyDAV was removed.
